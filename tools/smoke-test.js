@@ -68,7 +68,7 @@ function waitForServer(timeoutMs, proc) {
   const failures = [];
   try {
     await waitForServer(BOOT_TIMEOUT_MS, server);
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true, executablePath: '/opt/pw-browsers/chromium' });
     // Block service workers: on a fresh profile the first SW install fires
     // controllerchange → location.reload() (index.html), which kills any
     // click-through scenario mid-flight. Real users only reload once ever.
