@@ -10,6 +10,7 @@
 "use strict";
 const { spawn } = require("child_process");
 const http = require("http");
+const { existsSync } = require("fs");
 
 let chromium;
 try { ({ chromium } = require("playwright")); }
@@ -68,7 +69,8 @@ function waitForServer(timeoutMs, proc) {
   const failures = [];
   try {
     await waitForServer(BOOT_TIMEOUT_MS, server);
-    browser = await chromium.launch({ headless: true });
+    const preinstalledChromium = "/opt/pw-browsers/chromium";
+    browser = await chromium.launch({ headless: true, ...(existsSync(preinstalledChromium) ? { executablePath: preinstalledChromium } : {}) });
     // Block service workers: on a fresh profile the first SW install fires
     // controllerchange → location.reload() (index.html), which kills any
     // click-through scenario mid-flight. Real users only reload once ever.
